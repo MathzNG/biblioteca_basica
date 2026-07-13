@@ -25,6 +25,7 @@ public class principal {
                     0° Sair
                     """);
             opcao = input.nextInt();
+            input.nextLine();
 
             switch (opcao) {
                 case 1:
@@ -67,17 +68,15 @@ public class principal {
     }
 
     private void listarLivro() {
-
         for (Livro livro : livros) {
             System.out.println(livro);
         }
-
     }
 
     private void buscarPorTitulo() {
 
         System.out.println("Digite o titulo do livro que deseja buscar: ");
-        String titulo = input.next();
+        String titulo = input.nextLine();
 
         for (Livro livro : livros) {
             if (livro.getTitulo().equalsIgnoreCase(titulo)) {
@@ -143,7 +142,7 @@ public class principal {
 
     private void listarLivroDisponivel(){
         for (Livro livro : livros) {
-            if (!livro.isDisponivel()) {
+            if (livro.isDisponivel()) {
                 System.out.println(livro);
             }
         }
@@ -151,7 +150,7 @@ public class principal {
 
     private void listarLivroEmprestado(){
         for (Livro livro : livros) {
-            if (livro.isDisponivel()) {
+            if (!livro.isDisponivel()) {
                 System.out.println(livro);
             }
         }
